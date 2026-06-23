@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HT Washer & Dryer Rentals — Edmond, OK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --ink:#07101f;--ink2:#0d1a2e;--ink3:#112038;
+  --cyan:#00cfc3;--cyan2:#00a89e;--cyan3:rgba(0,207,195,.12);
+  --warm:#f0ece3;--white:#fff;
+  --g4:#94a3b8;--g5:#64748b;--g8:#1e293b;
+  --green:#22c55e;--amber:#f59e0b;--red:#ef4444;--purple:#8b5cf6;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--ink);color:var(--warm);min-height:100vh;overflow-x:hidden;}
+.screen{display:none;}.screen.on{display:block;}
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;height:66px;display:flex;align-items:center;padding:0 40px;gap:20px;transition:all .3s;}
+.nav.stuck{background:rgba(7,16,31,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.06);}
+.nav-brand{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.nav-drum{width:38px;height:38px;border-radius:11px;background:var(--cyan);display:flex;align-items:center;justify-content:center;font-size:20px;animation:spin 8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.nav-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--white);letter-spacing:-.3px;line-height:1.2;}
+.nav-title small{display:block;font-family:'Inter',sans-serif;font-size:10px;font-weight:500;color:rgba(255,255,255,.38);letter-spacing:.6px;text-transform:uppercase;}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:6px;}
+.nb{background:none;border:none;color:rgba(255,255,255,.55);font-family:'Inter',sans-serif;font-size:13px;font-weight:500;padding:7px 14px;border-radius:9px;cursor:pointer;transition:.15s;}
+.nb:hover{color:white;background:rgba(255,255,255,.08);}
+.nb-cta{background:var(--cyan)!important;color:var(--ink)!important;font-weight:700!important;}
+.nb-cta:hover{background:#00ede0!important;transform:translateY(-1px);}
+.nb-owner{border:1px solid rgba(255,255,255,.15)!important;color:rgba(255,255,255,.38)!important;font-size:12px!important;}
+.nb-owner:hover{color:rgba(255,255,255,.7)!important;border-color:rgba(255,255,255,.3)!important;}
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:110px 40px 80px;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,207,195,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(0,207,195,.035) 1px,transparent 1px);background-size:64px 64px;pointer-events:none;}
+.hero-glow{position:absolute;right:-80px;top:50%;transform:translateY(-50%);width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(0,207,195,.13) 0%,transparent 68%);pointer-events:none;}
+.hero-inner{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 500px;gap:80px;align-items:center;}
+.hero-eye{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--cyan);margin-bottom:22px;display:flex;align-items:center;gap:9px;}
+.hero-eye::before{content:'';display:block;width:28px;height:2px;background:var(--cyan);}
+.hero h1{font-family:'Syne',sans-serif;font-size:66px;font-weight:800;line-height:.98;letter-spacing:-2.5px;color:var(--white);margin-bottom:24px;}
+.hero h1 .c1{color:var(--cyan);}.hero h1 .c2{color:rgba(255,255,255,.25);}
+.hero-body{font-size:17px;color:rgba(255,255,255,.5);line-height:1.72;max-width:480px;margin-bottom:38px;}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:52px;}
+.cta-p{background:var(--cyan);color:var(--ink);font-family:'Inter',sans-serif;font-weight:700;font-size:15px;padding:14px 32px;border-radius:12px;border:none;cursor:pointer;transition:.15s;}
+.cta-p:hover{background:#00ede0;transform:translateY(-1px);}
+.cta-s{background:rgba(255,255,255,.07);color:rgba(255,255,255,.8);font-family:'Inter',sans-serif;font-weight:600;font-size:15px;padding:14px 28px;border-radius:12px;border:1px solid rgba(255,255,255,.13);cursor:pointer;transition:.15s;}
+.cta-s:hover{background:rgba(255,255,255,.12);}
+.hero-pills{display:flex;gap:0;border:1px solid rgba(255,255,255,.07);border-radius:14px;background:rgba(255,255,255,.02);overflow:hidden;}
+.hpill{padding:18px 28px;flex:1;border-right:1px solid rgba(255,255,255,.07);}
+.hpill:last-child{border-right:none;}
+.hpill-v{font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--white);line-height:1;}
+.hpill-l{font-size:11px;color:rgba(255,255,255,.38);margin-top:4px;}
+.hero-vis{position:relative;height:500px;display:flex;align-items:center;justify-content:center;}
+.vring{position:absolute;border-radius:50%;border:1px solid rgba(0,207,195,.07);animation:rpulse 4s ease-in-out infinite;}
+.vr1{width:360px;height:360px;}.vr2{width:480px;height:480px;animation-delay:2s;border-color:rgba(0,207,195,.04);}
+@keyframes rpulse{0%,100%{transform:scale(1);opacity:.6;}50%{transform:scale(1.04);opacity:1;}}
+.machines{display:flex;gap:20px;position:relative;z-index:2;}
+.machine{width:178px;height:228px;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;position:relative;}
+.m-w{background:linear-gradient(160deg,#1b2d52 0%,#0b1828 100%);border:1px solid rgba(0,207,195,.22);box-shadow:0 0 64px rgba(0,207,195,.14);}
+.m-d{background:linear-gradient(160deg,#172240 0%,#090f20 100%);border:1px solid rgba(0,207,195,.13);box-shadow:0 0 40px rgba(0,207,195,.08);}
+.drum{width:116px;height:116px;border-radius:50%;border:3px solid rgba(0,207,195,.28);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.drum::before{content:'';position:absolute;inset:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(0,207,195,.22),rgba(0,0,0,.85));border:1px solid rgba(0,207,195,.14);}
+.drum-ring{position:absolute;inset:11px;border-radius:50%;border:2px dashed rgba(0,207,195,.18);animation:spin 3s linear infinite;}
+.drum-ico{font-size:36px;z-index:1;position:relative;}
+.m-label{font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:rgba(0,207,195,.6);}
+.m-badge{position:absolute;top:-12px;right:-12px;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:800;}
+.mb-w{background:var(--cyan);color:var(--ink);}.mb-d{background:rgba(255,255,255,.14);color:var(--white);}
+.trust-bar{background:rgba(0,207,195,.06);border-top:1px solid rgba(0,207,195,.1);border-bottom:1px solid rgba(0,207,195,.1);padding:20px 40px;}
+.trust-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.trust-item{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:rgba(255,255,255,.6);}
+.trust-ico{width:32px;height:32px;background:var(--cyan3);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;}
+.sec{padding:96px 40px;}.sec-inner{max-width:1200px;margin:0 auto;}
+.sec-eye{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--cyan);margin-bottom:13px;display:flex;align-items:center;gap:9px;}
+.sec-eye::before{content:'';width:18px;height:2px;background:var(--cyan);}
+.sec-h{font-family:'Syne',sans-serif;font-size:42px;font-weight:800;letter-spacing:-1.5px;color:var(--white);line-height:1.05;margin-bottom:14px;}
+.sec-p{font-size:16px;color:rgba(255,255,255,.42);max-width:520px;line-height:1.7;margin-bottom:56px;}
+.why-bg{background:var(--ink2);}
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border:2px solid rgba(255,255,255,.05);border-radius:18px;overflow:hidden;}
+.wcard{padding:36px 32px;background:var(--ink2);position:relative;overflow:hidden;transition:.2s;}
+.wcard::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 0% 0%,rgba(0,207,195,.08),transparent 55%);opacity:0;transition:.3s;}
+.wcard:hover::after{opacity:1;}
+.wcard:hover{background:rgba(0,207,195,.035);}
+.wico{width:48px;height:48px;background:var(--cyan3);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:18px;}
+.wt{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--white);margin-bottom:9px;letter-spacing:-.2px;}
+.wb{font-size:14px;color:rgba(255,255,255,.42);line-height:1.68;}
+.how-bg{background:var(--ink3);}
+.how-row{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;margin-top:56px;}
+.how-row::before{content:'';position:absolute;top:28px;left:13%;right:13%;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),var(--cyan),transparent);opacity:.5;}
+.hstep{text-align:center;padding:0 16px;position:relative;z-index:1;}
+.hnum{width:56px;height:56px;border-radius:50%;background:var(--cyan);color:var(--ink);font-family:'Syne',sans-serif;font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;}
+.hst{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--white);margin-bottom:8px;}
+.hsb{font-size:13px;color:rgba(255,255,255,.42);line-height:1.62;}
+.apply-bg{background:var(--ink2);}
+.apply-layout{display:grid;grid-template-columns:1fr 1.18fr;gap:76px;align-items:start;}
+.aperk{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px;}
+.aperk-dot{width:22px;height:22px;background:var(--cyan);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--ink);font-weight:700;flex-shrink:0;margin-top:2px;}
+.aperk strong{display:block;font-size:14px;font-weight:600;color:var(--white);margin-bottom:2px;}
+.aperk span{font-size:13px;color:rgba(255,255,255,.4);}
+.contact-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:20px 22px;margin-top:30px;display:flex;flex-direction:column;gap:11px;}
+.cc-row{display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,.6);}
+.cc-row strong{color:var(--white);}
+.fc{background:var(--ink);border:1px solid rgba(255,255,255,.08);border-radius:22px;overflow:hidden;}
+.fc-top{background:var(--cyan);padding:24px 28px;}
+.fc-top h3{font-family:'Syne',sans-serif;font-size:21px;font-weight:800;color:var(--ink);letter-spacing:-.3px;}
+.fc-top p{font-size:13px;color:rgba(7,16,31,.6);margin-top:4px;}
+.fc-body{padding:28px;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:13px;}
+.frow.one{grid-template-columns:1fr;}.frow.three{grid-template-columns:1fr 1fr 1fr;}
+.fg{display:flex;flex-direction:column;gap:5px;}
+.fl{font-size:10px;font-weight:700;color:rgba(255,255,255,.32);text-transform:uppercase;letter-spacing:.7px;}
+input,select,textarea{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);border-radius:10px;padding:10px 13px;font-size:13px;color:var(--white);font-family:'Inter',sans-serif;width:100%;transition:.15s;-webkit-appearance:none;}
+input::placeholder{color:rgba(255,255,255,.2);}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan);background:rgba(0,207,195,.06);box-shadow:0 0 0 3px rgba(0,207,195,.1);}
+select option{background:var(--ink2);color:var(--white);}
+textarea{resize:vertical;min-height:62px;}
+.fdiv{height:1px;background:rgba(255,255,255,.07);margin:18px 0;}
+.fslbl{font-size:10px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:rgba(255,255,255,.26);margin-bottom:10px;}
+.sig-wrap{border:1.5px dashed rgba(255,255,255,.12);border-radius:10px;background:rgba(255,255,255,.03);overflow:hidden;margin-bottom:8px;}
+canvas.sigc{display:block;width:100%;height:112px;cursor:crosshair;touch-action:none;}
+.sig-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;}
+.sig-hint{font-size:11px;color:rgba(255,255,255,.28);}
+.sig-clr{background:none;border:none;font-size:12px;color:rgba(239,68,68,.65);cursor:pointer;font-family:'Inter',sans-serif;}
+.sig-clr:hover{color:var(--red);}
+.terms-box{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:9px;padding:13px;font-size:11px;line-height:1.78;color:rgba(255,255,255,.36);max-height:90px;overflow-y:auto;margin-bottom:12px;}
+.terms-box h4{font-size:11px;font-weight:700;color:rgba(255,255,255,.54);margin:7px 0 2px;}.terms-box h4:first-child{margin-top:0;}
+.agree-row{display:flex;align-items:flex-start;gap:9px;margin-bottom:16px;}
+.agree-row input[type=checkbox]{width:16px;height:16px;flex-shrink:0;margin-top:2px;accent-color:var(--cyan);cursor:pointer;}
+.agree-row label{font-size:12px;color:rgba(255,255,255,.42);line-height:1.55;cursor:pointer;}
+.sub-btn{width:100%;padding:14px;background:var(--cyan);color:var(--ink);border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Syne',sans-serif;letter-spacing:-.1px;transition:.15s;}
+.sub-btn:hover{background:#00ede0;transform:translateY(-1px);}
+.f-alert{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.28);color:#fca5a5;border-radius:9px;padding:10px 13px;font-size:12px;margin-bottom:12px;display:none;}
+.f-success{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.28);color:#86efac;border-radius:11px;padding:22px;font-size:14px;text-align:center;display:none;}
+.f-success .ico{font-size:38px;margin-bottom:8px;}.f-success strong{display:block;font-size:16px;font-weight:700;color:var(--white);margin-bottom:4px;}
+.footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.05);padding:52px 40px 32px;}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:52px;}
+.fb{display:flex;align-items:center;gap:11px;margin-bottom:15px;}
+.fb-ico{width:34px;height:34px;background:var(--cyan);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;animation:spin 8s linear infinite;}
+.fb-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--white);}
+.f-tag{font-size:13px;color:rgba(255,255,255,.3);line-height:1.62;max-width:270px;margin-bottom:18px;}
+.f-contact a{color:rgba(255,255,255,.38);font-size:13px;text-decoration:none;display:block;margin-bottom:6px;transition:.15s;}
+.f-contact a:hover{color:var(--cyan);}
+.fcol h4{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:rgba(255,255,255,.24);margin-bottom:14px;}
+.fcol a{display:block;font-size:13px;color:rgba(255,255,255,.4);text-decoration:none;margin-bottom:9px;background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;text-align:left;padding:0;transition:.15s;}
+.fcol a:hover{color:var(--cyan);}
+.f-bottom{max-width:1200px;margin:28px auto 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.05);display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.2);}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--ink);padding:24px;position:relative;}
+.login-wrap::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,207,195,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(0,207,195,.028) 1px,transparent 1px);background-size:64px 64px;}
+.lc{background:var(--ink2);border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:46px 40px;width:100%;max-width:390px;text-align:center;position:relative;z-index:1;}
+.l-ico{width:64px;height:64px;background:var(--cyan);border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 20px;animation:spin 8s linear infinite;}
+.lc h2{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--white);margin-bottom:5px;letter-spacing:-.4px;}
+.lc p{font-size:14px;color:rgba(255,255,255,.36);margin-bottom:28px;}
+.lc input{margin-bottom:12px;}
+.l-btn{width:100%;padding:13px;background:var(--cyan);color:var(--ink);border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Syne',sans-serif;transition:.15s;}
+.l-btn:hover{background:#00ede0;}
+.l-err{color:#fca5a5;font-size:12px;margin-top:9px;display:none;}
+.l-back{display:block;margin-top:16px;font-size:13px;color:rgba(255,255,255,.28);background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;text-decoration:underline;}
+.l-back:hover{color:rgba(255,255,255,.6);}
+.dw{display:flex;flex-direction:column;min-height:100vh;}
+.dtop{background:var(--ink2);border-bottom:1px solid rgba(255,255,255,.07);height:58px;display:flex;align-items:center;padding:0 22px;gap:14px;position:sticky;top:0;z-index:100;}
+.dbrand{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--white);display:flex;align-items:center;gap:9px;}
+.dbi{width:30px;height:30px;background:var(--cyan);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;animation:spin 8s linear infinite;}
+.dtr{margin-left:auto;display:flex;align-items:center;gap:9px;}
+.dnb{background:var(--red);color:white;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;}
+.dtb{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.6);padding:5px 13px;border-radius:8px;font-size:12px;cursor:pointer;font-family:'Inter',sans-serif;transition:.12s;}
+.dtb:hover{background:rgba(255,255,255,.12);color:white;}
+.db{display:flex;flex:1;}
+.dside{width:208px;background:var(--ink2);border-right:1px solid rgba(255,255,255,.06);padding:16px 0;flex-shrink:0;}
+.snl{font-size:10px;font-weight:700;letter-spacing:1.1px;color:rgba(255,255,255,.22);padding:14px 17px 4px;text-transform:uppercase;}
+.sni{display:flex;align-items:center;gap:9px;padding:9px 17px;cursor:pointer;font-size:13px;font-weight:500;color:rgba(255,255,255,.4);border-left:2px solid transparent;transition:.12s;}
+.sni:hover{background:rgba(255,255,255,.04);color:rgba(255,255,255,.78);}
+.sni.on{background:rgba(0,207,195,.09);color:var(--cyan);border-left-color:var(--cyan);}
+.sni-ico{font-size:15px;flex-shrink:0;}
+.snib{margin-left:auto;background:var(--red);color:white;font-size:10px;font-weight:700;padding:1px 7px;border-radius:20px;}
+.dmain{flex:1;overflow-y:auto;padding:24px;}
+.dp{display:none;}.dp.on{display:block;}
+.dph{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:10px;}
+.dph-t h1{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--white);letter-spacing:-.5px;}
+.dph-t p{font-size:12px;color:rgba(255,255,255,.3);margin-top:2px;}
+.srow{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px;margin-bottom:22px;}
+.sc{background:var(--ink2);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:18px;}
+.sclbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:rgba(255,255,255,.28);margin-bottom:8px;}
+.scv{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--white);line-height:1;}
+.scs{font-size:11px;color:rgba(255,255,255,.28);margin-top:3px;}
+.sc.c .scv{color:var(--cyan);}.sc.g .scv{color:var(--green);}.sc.r .scv{color:var(--red);}.sc.a .scv{color:var(--amber);}
+.dc{background:var(--ink2);border:1px solid rgba(255,255,255,.07);border-radius:14px;margin-bottom:16px;overflow:hidden;}
+.dchd{border-bottom:1px solid rgba(255,255,255,.06);padding:12px 17px;display:flex;align-items:center;justify-content:space-between;gap:9px;}
+.dchd h2{font-size:13px;font-weight:700;color:rgba(255,255,255,.6);}
+.dcbd{padding:17px;}
+.tw{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:12px;}
+th{text-align:left;padding:8px 12px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:rgba(255,255,255,.28);border-bottom:1px solid rgba(255,255,255,.06);}
+td{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:middle;color:rgba(255,255,255,.66);}
+tr:last-child td{border-bottom:none;}tr:hover td{background:rgba(255,255,255,.02);}
+.tdn{font-weight:600;color:var(--white);}.tds{font-size:11px;color:rgba(255,255,255,.28);}
+.badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:20px;font-size:10px;font-weight:700;}
+.bg{background:rgba(34,197,94,.14);color:#86efac;}.ba{background:rgba(245,158,11,.14);color:#fde68a;}
+.br{background:rgba(239,68,68,.14);color:#fca5a5;}.bc{background:rgba(0,207,195,.14);color:var(--cyan);}
+.bz{background:rgba(255,255,255,.08);color:rgba(255,255,255,.48);}.bp{background:rgba(139,92,246,.14);color:#c4b5fd;}
+.btn{padding:7px 14px;border-radius:9px;font-size:12px;font-weight:600;cursor:pointer;border:none;font-family:'Inter',sans-serif;transition:.12s;display:inline-flex;align-items:center;gap:4px;}
+.btc{background:var(--cyan);color:var(--ink);}.btc:hover{background:#00ede0;}
+.bts{background:rgba(255,255,255,.06);color:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.1);}.bts:hover{background:rgba(255,255,255,.11);color:white;}
+.btg{background:rgba(34,197,94,.14);color:#86efac;}.btg:hover{background:rgba(34,197,94,.24);}
+.btr{background:rgba(239,68,68,.1);color:#fca5a5;border:1px solid rgba(239,68,68,.2);font-size:11px;padding:4px 9px;}.btr:hover{background:rgba(239,68,68,.18);}
+.btgh{background:transparent;color:rgba(255,255,255,.3);border:none;padding:3px 7px;font-size:15px;cursor:pointer;}.btgh:hover{color:rgba(255,255,255,.8);}
+.sm{padding:4px 9px!important;font-size:11px!important;border-radius:7px!important;}
+.mbg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:400;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(5px);}
+.mbg.on{display:flex;}
+.modal{background:var(--ink2);border:1px solid rgba(255,255,255,.1);border-radius:20px;width:100%;max-width:550px;max-height:92vh;overflow-y:auto;}
+.mhd{padding:18px 21px 14px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:space-between;}
+.mhd h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;color:var(--white);letter-spacing:-.3px;}
+.mbd{padding:20px;}.mft{padding:14px 21px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:flex-end;gap:9px;}
+.mg2{display:grid;grid-template-columns:1fr 1fr;gap:11px;}.mg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;}
+.mfg{display:flex;flex-direction:column;gap:4px;}.mfg.s2{grid-column:span 2;}.mfg.s3{grid-column:span 3;}
+.mlb{font-size:10px;font-weight:700;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.5px;}
+.mhr{height:1px;background:rgba(255,255,255,.07);margin:13px 0;}
+.fbar{display:flex;gap:9px;margin-bottom:14px;flex-wrap:wrap;}
+.fbar input,.fbar select{max-width:200px;font-size:12px;padding:7px 11px;}
+.pfi{display:flex;align-items:center;gap:11px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.04);}
+.pfi:last-child{border-bottom:none;}
+.pfd{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.pdg{background:var(--green);}.pda{background:var(--amber);}.pdr{background:var(--red);}
+.pfi-info{flex:1;}.pfi-name{font-size:12px;font-weight:600;color:rgba(255,255,255,.78);}
+.pfi-meta{font-size:10px;color:rgba(255,255,255,.28);}.pfi-amt{font-size:13px;font-weight:700;color:var(--white);}
+.ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(224px,1fr));gap:13px;}
+.ac{background:var(--ink2);border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:16px;}
+.ac.rented{border-left:3px solid var(--green);}.ac.available{border-left:3px solid var(--cyan);}.ac.maintenance{border-left:3px solid var(--amber);}
+.aci{font-size:28px;margin-bottom:6px;}.acm{font-size:13px;font-weight:700;color:var(--white);}
+.acs{font-size:10px;color:rgba(255,255,255,.28);margin-bottom:6px;}.acl{font-size:11px;color:rgba(255,255,255,.38);margin-top:5px;}
+.acact{display:flex;gap:6px;margin-top:11px;}
+.new-row{background:rgba(245,158,11,.04);}
+.dr{display:flex;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:12px;}.dr:last-child{border-bottom:none;}
+.dl{width:128px;color:rgba(255,255,255,.3);flex-shrink:0;font-weight:500;}.dv{color:rgba(255,255,255,.78);}
+.empty{text-align:center;padding:36px 14px;}.empty .ei{font-size:32px;margin-bottom:8px;}.empty p{font-size:12px;color:rgba(255,255,255,.28);}
+.toast{position:fixed;bottom:24px;right:24px;padding:12px 18px;border-radius:11px;font-size:13px;font-weight:600;z-index:999;opacity:0;transform:translateY(52px);transition:.22s;pointer-events:none;}
+.toast.ok{background:var(--green);color:white;}.toast.err{background:var(--red);color:white;}.toast.show{opacity:1;transform:translateY(0);}
+@media(max-width:720px){
+  .hero-inner,.apply-layout,.footer-grid{grid-template-columns:1fr;}.hero-vis{display:none;}.hero h1{font-size:40px;}
+  .wgrid,.how-row{grid-template-columns:1fr 1fr;}.how-row::before{display:none;}
+  .nav-right .nb:not(.nb-cta):not(.nb-owner){display:none;}.dside{display:none;}
+  .srow{grid-template-columns:1fr 1fr;}.frow,.frow.three,.mg2,.mg3{grid-template-columns:1fr;}.mfg.s2,.mfg.s3{grid-column:span 1;}
+}
+</style>
+</head>
+<body>
+<div class="screen on" id="spub">
+<nav class="nav" id="nav">
+  <a class="nav-brand" href="#">
+    <div class="nav-drum">🌀</div>
+    <div class="nav-title">HT Rentals<small>Edmond, Oklahoma</small></div>
+  </a>
+  <div class="nav-right">
+    <button class="nb" onclick="document.getElementById('why-s').scrollIntoView({behavior:'smooth'})">Why Us</button>
+    <button class="nb" onclick="document.getElementById('how-s').scrollIntoView({behavior:'smooth'})">How It Works</button>
+    <button class="nb nb-cta" onclick="goApply()">Apply Now</button>
+    <button class="nb nb-owner" onclick="showLogin()">Owner Login</button>
+  </div>
+</nav>
+<section class="hero">
+  <div class="hero-grid"></div><div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eye">Edmond &amp; OKC Metro</div>
+      <h1>Laundry at home.<br><span class="c1">No big bill.</span><br><span class="c2">Just clean clothes.</span></h1>
+      <p class="hero-body">We deliver and install a washer, dryer, or both right at your door. Affordable monthly rentals, no credit check, same-week delivery. One-time $100 delivery &amp; setup fee.</p>
+      <div class="hero-ctas">
+        <button class="cta-p" onclick="goApply()">Apply for a Rental &#8594;</button>
+        <button class="cta-s" onclick="document.getElementById('why-s').scrollIntoView({behavior:'smooth'})">See how it works</button>
+      </div>
+      <div class="hero-pills">
+        <div class="hpill"><div class="hpill-v">$0</div><div class="hpill-l">Security deposit</div></div>
+        <div class="hpill"><div class="hpill-v">24hr</div><div class="hpill-l">Delivery window</div></div>
+        <div class="hpill"><div class="hpill-v">$100</div><div class="hpill-l">Delivery &amp; hookup</div></div>
+      </div>
+    </div>
+    <div class="hero-vis">
+      <div class="vring vr1"></div><div class="vring vr2"></div>
+      <div class="machines">
+        <div class="machine m-w"><span class="m-badge mb-w">Washer</span><div class="drum"><div class="drum-ring"></div><div class="drum-ico">&#x1FAE7;</div></div><div class="m-label">Front Load</div></div>
+        <div class="machine m-d"><span class="m-badge mb-d">Dryer</span><div class="drum"><div class="drum-ring" style="animation-direction:reverse"></div><div class="drum-ico">&#x1F300;</div></div><div class="m-label">Electric</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item"><div class="trust-ico">&#x1F69A;</div>$100 Delivery &amp; Setup</div>
+    <div class="trust-item"><div class="trust-ico">&#x2705;</div>No credit check</div>
+    <div class="trust-item"><div class="trust-ico">&#x1F527;</div>We handle all repairs</div>
+    <div class="trust-item"><div class="trust-ico">&#x1F4F1;</div>Zelle &middot; CashApp &middot; Venmo &middot; Cash</div>
+    <div class="trust-item"><div class="trust-ico">&#x1F4CB;</div>Sign your contract online</div>
+  </div>
+</div>
+<section class="sec why-bg" id="why-s">
+  <div class="sec-inner">
+    <div class="sec-eye">Why choose us</div>
+    <div class="sec-h">Everything a laundromat<br>can&#x2019;t give you.</div>
+    <div class="sec-p">Stop wasting weekends hauling laundry. We put a machine in your home &#x2014; on your schedule, at a price that makes sense.</div>
+    <div class="wgrid">
+      <div class="wcard"><div class="wico">&#x1F69A;</div><div class="wt">Delivered &amp; installed</div><p class="wb">We haul it in, hook it up, and make sure it runs before we leave. One-time $100 delivery &amp; setup fee — you don&#x2019;t lift a finger.</p></div>
+      <div class="wcard"><div class="wico">&#x1F4CB;</div><div class="wt">No credit check</div><p class="wb">Fill out a short form online, sign digitally, and we schedule delivery. No awkward conversations.</p></div>
+      <div class="wcard"><div class="wico">&#x1F527;</div><div class="wt">Repairs are on us</div><p class="wb">If anything breaks, you call us. We fix it. It&#x2019;s our equipment &#x2014; we keep it running.</p></div>
+      <div class="wcard"><div class="wico">&#x1F4C5;</div><div class="wt">Flexible terms</div><p class="wb">Month-to-month or longer. Cancel with 30 days notice. No sneaky early-termination fees.</p></div>
+      <div class="wcard"><div class="wico">&#x1F4B3;</div><div class="wt">Pay your way</div><p class="wb">Cash, Zelle, CashApp, Venmo, check, money order &#x2014; we meet you where you are.</p></div>
+      <div class="wcard"><div class="wico">&#x1F91D;</div><div class="wt">Truly local</div><p class="wb">We live and work in Edmond. When you call, you reach us &#x2014; not a call center. Real service.</p></div>
+    </div>
+  </div>
+</section>
+<section class="sec how-bg" id="how-s">
+  <div class="sec-inner">
+    <div class="sec-eye">Getting started</div>
+    <div class="sec-h">Up and running<br>in four steps.</div>
+    <div class="how-row">
+      <div class="hstep"><div class="hnum">1</div><div class="hst">Apply online</div><p class="hsb">Fill out the form below &#x2014; name, address, what you need. About 2 minutes.</p></div>
+      <div class="hstep"><div class="hnum">2</div><div class="hst">Sign the contract</div><p class="hsb">Read our simple rental terms and sign digitally right on the page. No printer needed.</p></div>
+      <div class="hstep"><div class="hnum">3</div><div class="hst">We call you</div><p class="hsb">We review your application and call within 24 hours to set your delivery date.</p></div>
+      <div class="hstep"><div class="hnum">4</div><div class="hst">Laundry day!</div><p class="hsb">We deliver, hook everything up, and you&#x2019;re washing clothes that same day.</p></div>
+    </div>
+  </div>
+</section>
+<section class="sec apply-bg" id="apply-s">
+  <div class="sec-inner">
+    <div class="apply-layout">
+      <div>
+        <div class="sec-eye" style="color:var(--amber)">Apply today</div>
+        <div class="sec-h" style="font-size:36px;">Ready to stop going<br>to the laundromat?</div>
+        <p style="font-size:15px;color:rgba(255,255,255,.42);line-height:1.72;margin-bottom:28px;">Fill out the form and we&#x2019;ll be in touch within 24 hours to confirm delivery and agree on pricing.</p>
+        <div class="aperk"><div class="aperk-dot">&#x2713;</div><div><strong>Washer, Dryer, or both</strong><span>Single units and full sets available</span></div></div>
+        <div class="aperk"><div class="aperk-dot">&#x2713;</div><div><strong>Affordable monthly payments</strong><span>Fair pricing, no surprise fees</span></div></div>
+        <div class="aperk"><div class="aperk-dot">&#x2713;</div><div><strong>$100 one-time delivery &amp; professional hookup</strong><span>We set everything up before we leave</span></div></div>
+        <div class="aperk"><div class="aperk-dot">&#x2713;</div><div><strong>No long-term commitment required</strong><span>Month-to-month, cancel with 30 days notice</span></div></div>
+        <div class="contact-card">
+          <div class="cc-row">&#x1F4DE; Call or text: <strong>(405) 318-1748</strong></div>
+          <div class="cc-row">&#x2709;&#xFE0F; Email: <strong>tburrisbusiness@gmail.com</strong></div>
+          <div class="cc-row">&#x1F4CD; Serving: <strong>Edmond, OKC Metro &amp; surrounding areas</strong></div>
+        </div>
+      </div>
+      <div class="fc">
+        <div class="fc-top"><h3>Rental Application</h3><p>We&#x2019;ll call to confirm within 24 hours. No obligation until we agree on everything.</p></div>
+        <div class="fc-body">
+          <div class="f-alert" id="pub-alert">Please fill in all required fields, sign, and check the agreement box.</div>
+          <div class="f-success" id="pub-success"><div class="ico">&#x1F389;</div><strong>Application submitted!</strong>We&#x2019;ll call you within 24 hours to confirm your delivery. Thank you for choosing HT Rentals!</div>
+          <div id="pub-form">
+            <div class="frow"><div class="fg"><label class="fl">First Name *</label><input id="pf1" placeholder="Jane"></div><div class="fg"><label class="fl">Last Name *</label><input id="pf2" placeholder="Smith"></div></div>
+            <div class="frow one"><div class="fg"><label class="fl">Street Address *</label><input id="pf3" placeholder="123 Main Street"></div></div>
+            <div class="frow three"><div class="fg"><label class="fl">City *</label><input id="pf4" placeholder="Edmond"></div><div class="fg"><label class="fl">State</label><input id="pf5" placeholder="OK" maxlength="2" style="text-transform:uppercase"></div><div class="fg"><label class="fl">ZIP</label><input id="pf6" placeholder="73034" maxlength="5"></div></div>
+            <div class="frow"><div class="fg"><label class="fl">Phone *</label><input id="pf7" placeholder="(405) 318-1748" type="tel"></div><div class="fg"><label class="fl">Email</label><input id="pf8" placeholder="jane@email.com" type="email"></div></div>
+            <div class="frow"><div class="fg"><label class="fl">I need a *</label><select id="pf9"><option value="Washer">Washer only</option><option value="Dryer">Dryer only</option><option value="Washer + Dryer" selected>Washer + Dryer (both)</option></select></div><div class="fg"><label class="fl">Preferred Payment</label><select id="pf10"><option value="">I&#x2019;ll discuss with you</option><option>Cash</option><option>Zelle</option><option>CashApp</option><option>Venmo</option><option>Money Order</option><option>Check</option></select></div></div>
+            <div class="frow one"><div class="fg"><label class="fl">Notes for us</label><textarea id="pf11" placeholder="Special hookup needs, gate codes, best time to call..."></textarea></div></div>
+            <div class="fdiv"></div>
+            <div class="fslbl">Rental Agreement</div>
+            <div class="terms-box"><h4>1. Rental Agreement</h4>This agreement is between HT Washer &amp; Dryer Rentals ("Company") and the renter. The Company agrees to rent the listed appliance(s) under the terms set forth here.<h4>2. Payment</h4>Monthly payments are due on the agreed date. Late fees may apply after a 5-day grace period.<h4>3. Use of Equipment</h4>Units are for residential laundry use only. Do not move, alter, or allow anyone other than Company staff to service the equipment.<h4>4. Care &amp; Maintenance</h4>Keep units clean. Damage beyond normal wear and tear will be billed to the renter. Report malfunctions promptly.<h4>5. Access for Service</h4>Renter agrees to allow Company access for inspection or repair with reasonable notice.<h4>6. Return of Equipment</h4>Upon termination, allow 5 business days for retrieval in same condition as delivered.<h4>7. Termination</h4>Either party may terminate with 30 days notice. Early termination may forfeit any security deposit.<h4>8. Governing Law</h4>This agreement is governed by the laws of the state of Oklahoma.</div>
+            <div class="fslbl">Your Signature *</div>
+            <div class="sig-wrap"><canvas class="sigc" id="pub-sig" width="800" height="112"></canvas></div>
+            <div class="sig-row"><span class="sig-hint">&#x270D;&#xFE0F; Sign with your finger or mouse</span><button class="sig-clr" onclick="clearSig()">Clear signature</button></div>
+            <div class="frow"><div class="fg"><label class="fl">Print Full Name *</label><input id="pf12" placeholder="Type your full legal name"></div><div class="fg"><label class="fl">Date</label><input id="pf13" readonly></div></div>
+            <div class="agree-row" style="margin-top:12px"><input type="checkbox" id="pf-agree"><label for="pf-agree">I have read and agree to the rental agreement above. I understand this digital signature is legally binding.</label></div>
+            <button class="sub-btn" id="sub-btn" onclick="doSubmit(this)">Submit Rental Application &#x2192;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="fb"><div class="fb-ico">&#x1F300;</div><div class="fb-name">HT Washer &amp; Dryer Rentals</div></div>
+      <p class="f-tag">Serving Edmond and the OKC metro with affordable washer and dryer rentals delivered to your door.</p>
+      <div class="f-contact"><a href="tel:4053181748">&#x1F4DE; (405) 318-1748</a><a href="mailto:tburrisbusiness@gmail.com">&#x2709;&#xFE0F; tburrisbusiness@gmail.com</a></div>
+    </div>
+    <div class="fcol"><h4>Services</h4><a onclick="goApply()">Rent a Washer</a><a onclick="goApply()">Rent a Dryer</a><a onclick="goApply()">Rent Both (Set)</a></div>
+    <div class="fcol"><h4>Info</h4><a onclick="document.getElementById('why-s').scrollIntoView({behavior:'smooth'})">Why Choose Us</a><a onclick="document.getElementById('how-s').scrollIntoView({behavior:'smooth'})">How It Works</a><a onclick="goApply()">Apply Online</a><a onclick="showLogin()">Owner Login</a></div>
+  </div>
+  <div class="f-bottom"><span>&#xA9; 2026 HT Washer &amp; Dryer Rentals &#x2014; Edmond, Oklahoma</span><span>All rights reserved</span></div>
+</footer>
+</div>
+<div class="screen" id="slogin">
+  <div class="login-wrap"><div class="lc">
+    <div class="l-ico">&#x1F300;</div>
+    <h2>Owner Dashboard</h2><p>Sign in to manage your rental business</p>
+    <input type="text" id="lu" placeholder="Username" autocomplete="username">
+    <input type="password" id="lp" placeholder="Password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+    <button class="l-btn" onclick="doLogin()">Sign In &#x2192;</button>
+    <div class="l-err" id="lerr">Incorrect username or password.</div>
+    <button class="l-back" onclick="showPub()">&#x2190; Back to website</button>
+  </div></div>
+</div>
+<div class="screen" id="sdash">
+<div class="dw">
+  <div class="dtop">
+    <div class="dbrand"><div class="dbi">&#x1F300;</div> HT Rentals &#x2014; Owner Dashboard</div>
+    <div class="dtr">
+      <span id="top-nb" class="dnb" style="display:none">New Apps</span>
+      <button class="dtb" onclick="showPub()">&#x2190; Website</button>
+      <button class="dtb" onclick="doLogout()">Log Out</button>
+    </div>
+  </div>
+  <div class="db">
+    <nav class="dside">
+      <div class="snl">Overview</div>
+      <div class="sni on" onclick="dshow('ov')"><span class="sni-ico">&#x1F4CA;</span> Dashboard</div>
+      <div class="snl">Applications</div>
+      <div class="sni" onclick="dshow('apps')"><span class="sni-ico">&#x1F4E5;</span> Applications <span class="snib" id="apps-b" style="display:none">0</span></div>
+      <div class="snl">Clients</div>
+      <div class="sni" onclick="dshow('cl')"><span class="sni-ico">&#x1F465;</span> All Clients</div>
+      <div class="sni" onclick="dshow('ct')"><span class="sni-ico">&#x1F4C4;</span> Contracts</div>
+      <div class="snl">Finance</div>
+      <div class="sni" onclick="dshow('py')"><span class="sni-ico">&#x1F4B0;</span> Payments <span class="snib" id="od-b" style="display:none">!</span></div>
+      <div class="snl">Inventory</div>
+      <div class="sni" onclick="dshow('inv')"><span class="sni-ico">&#x1FAE7;</span> Appliances</div>
+    </nav>
+    <div class="dmain">
+      <div class="dp on" id="dp-ov">
+        <div class="dph"><div class="dph-t"><h1>Dashboard</h1><p>Your business at a glance</p></div><button class="btn btc" onclick="oM('m-cl')">+ Add Client</button></div>
+        <div class="srow" id="d-stats"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div class="dc"><div class="dchd"><h2>Recent Payments</h2><button class="btn bts sm" onclick="dshow('py')">All &#x2192;</button></div><div class="dcbd" id="d-rp"></div></div>
+          <div class="dc"><div class="dchd"><h2>Overdue / Pending</h2></div><div class="dcbd" id="d-od"></div></div>
+        </div>
+        <div class="dc" style="margin-top:16px"><div class="dchd"><h2>Active Rentals</h2></div><div class="dcbd" style="padding:0"><div class="tw"><table><thead><tr><th>Client</th><th>Address</th><th>Units</th><th>Rate</th><th>Method</th><th>Status</th></tr></thead><tbody id="d-act"></tbody></table></div></div></div>
+      </div>
+      <div class="dp" id="dp-apps">
+        <div class="dph"><div class="dph-t"><h1>Applications</h1><p>Submitted from your website</p></div></div>
+        <div class="dc"><div class="dcbd" style="padding:0"><div class="tw"><table><thead><tr><th>Date</th><th>Name</th><th>Phone</th><th>Address</th><th>Wants</th><th>Payment</th><th>Signed</th><th></th></tr></thead><tbody id="apps-tb"></tbody></table></div></div></div>
+      </div>
+      <div class="dp" id="dp-cl">
+        <div class="dph"><div class="dph-t"><h1>Clients</h1><p>All renters</p></div><button class="btn btc" onclick="oM('m-cl')">+ Add Client</button></div>
+        <div class="fbar"><input id="cl-s" placeholder="Search..." oninput="rCl()"><select id="cl-f" onchange="rCl()"><option value="">All Statuses</option><option>Active</option><option>Inactive</option></select></div>
+        <div class="dc"><div class="dcbd" style="padding:0"><div class="tw"><table><thead><tr><th>Client</th><th>Phone</th><th>Address</th><th>Units</th><th>Rate</th><th>Method</th><th>Status</th><th></th></tr></thead><tbody id="cl-tb"></tbody></table></div></div></div>
+      </div>
+      <div class="dp" id="dp-ct">
+        <div class="dph"><div class="dph-t"><h1>Contracts</h1><p>All rental agreements</p></div></div>
+        <div class="dc"><div class="dcbd" style="padding:0"><div class="tw"><table><thead><tr><th>Client</th><th>Start</th><th>Term</th><th>Units</th><th>Rate</th><th>Due</th><th>Method</th><th>Status</th><th></th></tr></thead><tbody id="ct-tb"></tbody></table></div></div></div>
+      </div>
+      <div class="dp" id="dp-py">
+        <div class="dph"><div class="dph-t"><h1>Payments</h1><p>Track all rent</p></div><button class="btn btg" onclick="oM('m-pay')">+ Log Payment</button></div>
+        <div class="fbar"><input id="py-s" placeholder="Search client..." oninput="rPy()"><select id="py-sf" onchange="rPy()"><option value="">All Statuses</option><option>Paid</option><option>Pending</option><option>Late</option><option>Partial</option></select><select id="py-mf" onchange="rPy()"><option value="">All Methods</option><option>Cash</option><option>Zelle</option><option>CashApp</option><option>Venmo</option><option>Money Order</option><option>Check</option></select></div>
+        <div class="dc"><div class="dcbd" style="padding:0"><div class="tw"><table><thead><tr><th>Date</th><th>Client</th><th>Amount</th><th>Method</th><th>Month</th><th>Status</th><th>Notes</th><th></th></tr></thead><tbody id="py-tb"></tbody></table></div></div></div>
+      </div>
+      <div class="dp" id="dp-inv">
+        <div class="dph"><div class="dph-t"><h1>Appliances</h1><p>Every unit &#x2014; location &amp; status</p></div><button class="btn btc" onclick="oM('m-app')">+ Add Appliance</button></div>
+        <div class="fbar"><select id="ap-sf" onchange="rAp()"><option value="">All Statuses</option><option>Rented</option><option>Available</option><option>Maintenance</option></select><select id="ap-tf" onchange="rAp()"><option value="">Washers &amp; Dryers</option><option value="Washer">Washers</option><option value="Dryer">Dryers</option></select></div>
+        <div class="ag" id="inv-g"></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="mbg" id="m-cl"><div class="modal">
+  <div class="mhd"><h3 id="mc-t">Add Client</h3><button class="btgh" onclick="cM('m-cl')">&#x2715;</button></div>
+  <div class="mbd"><input type="hidden" id="mc-id">
+    <div class="mg2"><div class="mfg"><label class="mlb">First Name *</label><input id="mc-fn"></div><div class="mfg"><label class="mlb">Last Name *</label><input id="mc-ln"></div><div class="mfg s2"><label class="mlb">Address *</label><input id="mc-ad" placeholder="123 Main St"></div><div class="mfg"><label class="mlb">City</label><input id="mc-ci" placeholder="Edmond"></div><div class="mfg"><label class="mlb">State / ZIP</label><input id="mc-st" placeholder="OK 73034"></div><div class="mfg"><label class="mlb">Phone *</label><input id="mc-ph"></div><div class="mfg"><label class="mlb">Email</label><input id="mc-em" type="email"></div><div class="mfg s2"><label class="mlb">Emergency Contact</label><input id="mc-ec"></div><div class="mfg s2"><label class="mlb">ID / Driver's License</label><input id="mc-dl"></div></div>
+    <div class="mhr"></div>
+    <div class="mg3"><div class="mfg"><label class="mlb">Units</label><select id="mc-un"><option>Washer</option><option>Dryer</option><option value="Washer + Dryer">Washer + Dryer</option></select></div><div class="mfg"><label class="mlb">Monthly Rate *</label><input id="mc-rt" placeholder="$75.00"></div><div class="mfg"><label class="mlb">Deposit</label><input id="mc-dp" placeholder="$50.00"></div><div class="mfg"><label class="mlb">Start Date *</label><input id="mc-sd" type="date"></div><div class="mfg"><label class="mlb">Term</label><select id="mc-tm"><option>Month-to-Month</option><option>3 Months</option><option>6 Months</option><option>12 Months</option></select></div><div class="mfg"><label class="mlb">Due Day</label><input id="mc-dd" placeholder="1st of month"></div><div class="mfg"><label class="mlb">Payment Method</label><select id="mc-pm"><option value="">Select...</option><option>Cash</option><option>Zelle</option><option>CashApp</option><option>Venmo</option><option>Money Order</option><option>Check</option></select></div><div class="mfg"><label class="mlb">Status</label><select id="mc-ss"><option>Active</option><option>Inactive</option></select></div><div class="mfg s3"><label class="mlb">Notes</label><textarea id="mc-no" rows="2"></textarea></div></div>
+  </div>
+  <div class="mft"><button class="btn bts" onclick="cM('m-cl')">Cancel</button><button class="btn btc" onclick="saveCl()">Save Client</button></div>
+</div></div>
+<div class="mbg" id="m-pay"><div class="modal">
+  <div class="mhd"><h3>Log Payment</h3><button class="btgh" onclick="cM('m-pay')">&#x2715;</button></div>
+  <div class="mbd"><input type="hidden" id="mp-id">
+    <div class="mg3"><div class="mfg s3"><label class="mlb">Client *</label><select id="mp-cl"></select></div><div class="mfg"><label class="mlb">Amount *</label><input id="mp-am" placeholder="$75.00"></div><div class="mfg"><label class="mlb">Date *</label><input id="mp-dt" type="date"></div><div class="mfg"><label class="mlb">Method *</label><select id="mp-mt"><option value="">Select...</option><option>Cash</option><option>Zelle</option><option>CashApp</option><option>Venmo</option><option>Money Order</option><option>Check</option></select></div><div class="mfg s2"><label class="mlb">Month Covering</label><input id="mp-mo" placeholder="e.g. June 2026"></div><div class="mfg"><label class="mlb">Status</label><select id="mp-st"><option>Paid</option><option>Pending</option><option>Late</option><option>Partial</option></select></div><div class="mfg s3"><label class="mlb">Notes</label><textarea id="mp-no" rows="2"></textarea></div></div>
+  </div>
+  <div class="mft"><button class="btn bts" onclick="cM('m-pay')">Cancel</button><button class="btn btg" onclick="savePy()">Save Payment</button></div>
+</div></div>
+<div class="mbg" id="m-app"><div class="modal">
+  <div class="mhd"><h3 id="ma-t">Add Appliance</h3><button class="btgh" onclick="cM('m-app')">&#x2715;</button></div>
+  <div class="mbd"><input type="hidden" id="ma-id">
+    <div class="mg3"><div class="mfg"><label class="mlb">Type *</label><select id="ma-ty"><option>Washer</option><option>Dryer</option></select></div><div class="mfg s2"><label class="mlb">Make / Brand *</label><input id="ma-mk" placeholder="Whirlpool, Maytag..."></div><div class="mfg s2"><label class="mlb">Model *</label><input id="ma-mo" placeholder="WTW5000"></div><div class="mfg"><label class="mlb">Serial #</label><input id="ma-se"></div><div class="mfg"><label class="mlb">Condition</label><select id="ma-co"><option>Excellent</option><option>Good</option><option>Fair</option><option>Needs Repair</option></select></div><div class="mfg"><label class="mlb">Color</label><input id="ma-cl" placeholder="White..."></div><div class="mfg"><label class="mlb">Status *</label><select id="ma-st" onchange="tAcf()"><option>Available</option><option>Rented</option><option>Maintenance</option></select></div><div class="mfg s2" id="a-cf" style="display:none"><label class="mlb">Assigned Client</label><select id="ma-ci"></select></div><div class="mfg s3"><label class="mlb">Location / Address</label><input id="ma-lo" placeholder="Where is this unit right now?"></div><div class="mfg s3"><label class="mlb">Notes</label><textarea id="ma-no" rows="2"></textarea></div></div>
+  </div>
+  <div class="mft"><button class="btn bts" onclick="cM('m-app')">Cancel</button><button class="btn btc" onclick="saveAp()">Save</button></div>
+</div></div>
+<div class="mbg" id="m-vc"><div class="modal">
+  <div class="mhd"><h3 id="vc-n">Client</h3><button class="btgh" onclick="cM('m-vc')">&#x2715;</button></div>
+  <div class="mbd" id="vc-b"></div>
+  <div class="mft"><button class="btn bts" onclick="cM('m-vc')">Close</button><button class="btn btc" id="vc-e">Edit</button></div>
+</div></div>
+<div class="mbg" id="m-va"><div class="modal">
+  <div class="mhd"><h3 id="va-n">Application</h3><button class="btgh" onclick="cM('m-va')">&#x2715;</button></div>
+  <div class="mbd" id="va-b"></div>
+  <div class="mft"><button class="btn bts" onclick="cM('m-va')">Close</button><button class="btn btc" id="va-ap">Approve &#x2192; Add Client</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+const UN='htrentals',UP='HTwasher2024!';
+const K={cl:'htv5_cl',py:'htv5_py',ap:'htv5_ap',apps:'htv5_apps'};
+function ld(k){try{return JSON.parse(localStorage.getItem(k)||'[]');}catch{return[];}}
+function sv(k,d){localStorage.setItem(k,JSON.stringify(d));}
+let clients=ld(K.cl),payments=ld(K.py),appliances=ld(K.ap),applicants=ld(K.apps);
+function persist(){sv(K.cl,clients);sv(K.py,payments);sv(K.ap,appliances);sv(K.apps,applicants);}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5);}
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('stuck',scrollY>50));
+function showS(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0);}
+function showPub(){showS('spub');}
+function showLogin(){showS('slogin');['lu','lp'].forEach(i=>document.getElementById(i).value='');document.getElementById('lerr').style.display='none';}
+function showDash(){showS('sdash');dshow('ov');rAll();}
+function goApply(){document.getElementById('apply-s').scrollIntoView({behavior:'smooth'});}
+function doLogin(){const u=document.getElementById('lu').value.trim(),p=document.getElementById('lp').value;u===UN&&p===UP?showDash():document.getElementById('lerr').style.display='block';}
+function doLogout(){showLogin();}
+function toast(m,t='ok'){const el=document.getElementById('toast');el.textContent=m;el.className='toast '+t+' show';setTimeout(()=>el.classList.remove('show'),2800);}
+function oM(id){document.getElementById(id).classList.add('on');if(id==='m-pay'){pCS('mp-cl');document.getElementById('mp-dt').value=new Date().toISOString().slice(0,10);}if(id==='m-app')pCS('ma-ci');}
+function cM(id){document.getElementById(id).classList.remove('on');}
+document.querySelectorAll('.mbg').forEach(b=>b.addEventListener('click',e=>{if(e.target===b)b.classList.remove('on');}));
+function pCS(sid){const s=document.getElementById(sid);if(!s)return;s.innerHTML='<option value="">Select...</option>'+clients.filter(c=>c.status==='Active').map(c=>`<option value="${c.id}">${c.fn} ${c.ln}</option>`).join('');}
+function fd(d){if(!d)return'--';return new Date(d+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});}
+function sb(s){const m={Active:'bg',Inactive:'bz',Paid:'bg',Pending:'ba',Late:'br',Partial:'bc',Rented:'bg',Available:'bc',Maintenance:'ba'};return`<span class="badge ${m[s]||'bz'}">${s}</span>`;}
+function mb(m){const c={Cash:'bg',Zelle:'bc',CashApp:'bp',Venmo:'bc','Money Order':'bz',Check:'bz'};return m?`<span class="badge ${c[m]||'bz'}">${m}</span>`:'--';}
+function dshow(p){document.querySelectorAll('.dp').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.sni').forEach(x=>x.classList.remove('on'));document.getElementById('dp-'+p).classList.add('on');document.querySelectorAll('.sni').forEach(x=>{if(x.getAttribute('onclick')&&x.getAttribute('onclick').includes("'"+p+"'"))x.classList.add('on');});({ov:rOv,apps:rAp2,cl:rCl,ct:rCt,py:rPy,inv:rAp})[p]?.();}
+const psc=document.getElementById('pub-sig'),pctx=psc.getContext('2d');
+let pdraw=false,plx=0,ply=0,pSig=false;
+function gp(e){const r=psc.getBoundingClientRect(),sx=psc.width/r.width,sy=psc.height/r.height;return e.touches?{x:(e.touches[0].clientX-r.left)*sx,y:(e.touches[0].clientY-r.top)*sy}:{x:(e.clientX-r.left)*sx,y:(e.clientY-r.top)*sy};}
+function draw(e){if(!pdraw)return;const p=gp(e);pctx.beginPath();pctx.moveTo(plx,ply);pctx.lineTo(p.x,p.y);pctx.strokeStyle='#00cfc3';pctx.lineWidth=2.5;pctx.lineCap='round';pctx.stroke();plx=p.x;ply=p.y;}
+psc.addEventListener('mousedown',e=>{pdraw=true;pSig=true;const p=gp(e);plx=p.x;ply=p.y;});
+psc.addEventListener('mousemove',draw);psc.addEventListener('mouseup',()=>pdraw=false);psc.addEventListener('mouseleave',()=>pdraw=false);
+psc.addEventListener('touchstart',e=>{e.preventDefault();pdraw=true;pSig=true;const p=gp(e);plx=p.x;ply=p.y;},{passive:false});
+psc.addEventListener('touchmove',e=>{e.preventDefault();draw(e);},{passive:false});psc.addEventListener('touchend',()=>pdraw=false);
+function clearSig(){pctx.clearRect(0,0,psc.width,psc.height);pSig=false;}
+document.getElementById('pf13').value=new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+function doSubmit(btn){btn.disabled=true;btn.textContent='Submitting...';submitApp().finally(()=>{btn.disabled=false;btn.textContent='Submit Rental Application \u2192';});}
+async function submitApp(){
+  const fn=document.getElementById('pf1').value.trim(),ln=document.getElementById('pf2').value.trim(),ph=document.getElementById('pf7').value.trim(),ad=document.getElementById('pf3').value.trim(),ag=document.getElementById('pf-agree').checked,pn=document.getElementById('pf12').value.trim();
+  const al=document.getElementById('pub-alert');
+  if(!fn||!ln||!ph||!ad||!ag||!pSig||!pn){al.style.display='block';setTimeout(()=>al.style.display='none',5000);al.scrollIntoView({behavior:'smooth',block:'center'});return;}
+  const email=document.getElementById('pf8').value.trim();
+  const city=document.getElementById('pf4').value.trim();
+  const state=document.getElementById('pf5').value.trim().toUpperCase();
+  const zip=document.getElementById('pf6').value.trim();
+  const units=document.getElementById('pf9').value;
+  const method=document.getElementById('pf10').value;
+  const notes=document.getElementById('pf11').value.trim();
+  const entry={id:uid(),submitted:new Date().toISOString(),fn,ln,phone:ph,email,addr:ad,city,state,zip,units,method,notes,printName:pn,sigData:psc.toDataURL(),status:'New'};
+  applicants.push(entry);
+  persist();
+  // Send email notification via Web3Forms
+  try{
+    await fetch('https://api.web3forms.com/submit',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({
+        access_key:'d5fe442b-73b4-4f86-97b5-81ba93d8f2de',
+        subject:'New Rental Application — '+fn+' '+ln,
+        from_name:'HT Rentals Website',
+        name:fn+' '+ln,
+        phone:ph,
+        email:email||'noreply@htrentals.com',
+        address:ad+(city?', '+city:'')+(state?' '+state:'')+(zip?' '+zip:''),
+        wants:units,
+        payment_preference:method||'Will discuss',
+        notes:notes||'None',
+        signed:pn,
+        submitted:new Date().toLocaleString()
+      })
+    });
+  }catch(e){console.log('Email notify failed',e);}
+  document.getElementById('pub-form').style.display='none';
+  document.getElementById('pub-success').style.display='block';
+  updB();
+}
+function updB(){
+  const na=applicants.filter(a=>a.status==='New').length,od=payments.filter(p=>p.status==='Late'||p.status==='Pending').length;
+  document.getElementById('apps-b').style.display=na?'inline':'none';document.getElementById('apps-b').textContent=na;
+  document.getElementById('top-nb').style.display=na?'inline':'none';
+  document.getElementById('od-b').style.display=od?'inline':'none';
+}
+function rAll(){rOv();updB();}
+function rOv(){
+  const act=clients.filter(c=>c.status==='Active');
+  const mon=act.reduce((s,c)=>s+parseFloat((c.rate||'0').replace(/[^0-9.]/g,'')),0);
+  const tp=payments.filter(p=>p.status==='Paid').reduce((s,p)=>s+parseFloat((p.amount||'0').replace(/[^0-9.]/g,'')),0);
+  const od=payments.filter(p=>p.status==='Late'||p.status==='Pending');
+  const na=applicants.filter(a=>a.status==='New').length;
+  document.getElementById('d-stats').innerHTML=`<div class="sc c"><div class="sclbl">Active Clients</div><div class="scv">${act.length}</div><div class="scs">${clients.length} total</div></div><div class="sc g"><div class="sclbl">Monthly Revenue</div><div class="scv">$${mon.toFixed(0)}</div><div class="scs">across actives</div></div><div class="sc g"><div class="sclbl">Total Collected</div><div class="scv">$${tp.toFixed(0)}</div><div class="scs">${payments.filter(p=>p.status==='Paid').length} payments</div></div><div class="sc ${od.length?'r':'g'}"><div class="sclbl">Overdue</div><div class="scv">${od.length}</div><div class="scs">need follow-up</div></div><div class="sc ${na?'a':''}"><div class="sclbl">New Applications</div><div class="scv">${na}</div><div class="scs">awaiting review</div></div><div class="sc c"><div class="sclbl">Units Rented</div><div class="scv">${appliances.filter(a=>a.status==='Rented').length}</div><div class="scs">of ${appliances.length} total</div></div>`;
+  const rp=[...payments].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
+  document.getElementById('d-rp').innerHTML=rp.length?rp.map(p=>{const c=clients.find(x=>x.id===p.cid);return`<div class="pfi"><div class="pfd ${p.status==='Paid'?'pdg':p.status==='Late'?'pdr':'pda'}"></div><div class="pfi-info"><div class="pfi-name">${c?c.fn+' '+c.ln:'Unknown'}</div><div class="pfi-meta">${fd(p.date)} &middot; ${p.method||'--'}</div></div><div class="pfi-amt">${p.amount}</div></div>`;}).join(''):'<div class="empty"><p>No payments yet.</p></div>';
+  const odp=payments.filter(p=>p.status==='Late'||p.status==='Pending');
+  document.getElementById('d-od').innerHTML=odp.length?odp.map(p=>{const c=clients.find(x=>x.id===p.cid);return`<div class="pfi"><div class="pfd pdr"></div><div class="pfi-info"><div class="pfi-name">${c?c.fn+' '+c.ln:'Unknown'}</div><div class="pfi-meta">${p.status} &middot; ${p.month||fd(p.date)}</div></div><div class="pfi-amt" style="color:var(--red)">${p.amount}</div></div>`;}).join(''):'<div class="empty"><p>All clear! &#x1F389;</p></div>';
+  document.getElementById('d-act').innerHTML=act.length?act.map(c=>`<tr style="cursor:pointer" onclick="vCl('${c.id}')"><td><div class="tdn">${c.fn} ${c.ln}</div><div class="tds">${c.phone}</div></td><td class="tds">${c.addr}${c.city?', '+c.city:''}</td><td>${c.units}</td><td style="font-weight:700;color:var(--white)">${c.rate}</td><td>${mb(c.method)}</td><td>${sb(c.status)}</td></tr>`).join(''):'<tr><td colspan="6"><div class="empty"><p>No active clients yet.</p></div></td></tr>';
+}
+function rAp2(){
+  document.getElementById('apps-tb').innerHTML=applicants.length?[...applicants].sort((a,b)=>b.submitted.localeCompare(a.submitted)).map(a=>`<tr class="${a.status==='New'?'new-row':''}"><td class="tds">${new Date(a.submitted).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</td><td class="tdn">${a.fn} ${a.ln}</td><td style="color:var(--cyan)">${a.phone}</td><td class="tds">${a.addr}${a.city?', '+a.city:''}</td><td>${a.units}</td><td>${mb(a.method)||'<span class="tds">TBD</span>'}</td><td>${a.sigData?'<span class="badge bg">&#x2713; Signed</span>':'<span class="badge bz">No</span>'}</td><td style="white-space:nowrap"><button class="btn bts sm" onclick="vApp('${a.id}')">View</button> <button class="btn btc sm" onclick="apApp('${a.id}')">Approve</button> <button class="btgh" onclick="dApp('${a.id}')">&#x1F5D1;</button></td></tr>`).join(''):'<tr><td colspan="8"><div class="empty"><div class="ei">&#x1F4E5;</div><p>No applications yet -- share your website!</p></div></td></tr>';
+}
+function vApp(id){const a=applicants.find(x=>x.id===id);if(!a)return;document.getElementById('va-n').textContent=a.fn+' '+a.ln;document.getElementById('va-ap').onclick=()=>{cM('m-va');apApp(id);};document.getElementById('va-b').innerHTML=`<div class="dr"><span class="dl">Submitted</span><span class="dv">${new Date(a.submitted).toLocaleString()}</span></div><div class="dr"><span class="dl">Name</span><span class="dv">${a.fn} ${a.ln}</span></div><div class="dr"><span class="dl">Phone</span><span class="dv">${a.phone}</span></div>${a.email?`<div class="dr"><span class="dl">Email</span><span class="dv">${a.email}</span></div>`:''}<div class="dr"><span class="dl">Address</span><span class="dv">${a.addr}${a.city?', '+a.city:''}${a.state?' '+a.state:''}${a.zip?' '+a.zip:''}</span></div><div class="dr"><span class="dl">Wants</span><span class="dv">${a.units}</span></div><div class="dr"><span class="dl">Payment Pref</span><span class="dv">${a.method||'TBD'}</span></div>${a.notes?`<div class="dr"><span class="dl">Notes</span><span class="dv">${a.notes}</span></div>`:''}<div class="dr"><span class="dl">Print Name</span><span class="dv">${a.printName||'--'}</span></div>${a.sigData?`<div class="dr"><span class="dl">Signature</span><span class="dv"><img src="${a.sigData}" style="height:44px;border:1px solid rgba(255,255,255,.1);border-radius:6px;background:rgba(255,255,255,.04);padding:4px"></span></div>`:''}`;document.getElementById('m-va').classList.add('on');}
+function apApp(id){const a=applicants.find(x=>x.id===id);if(!a)return;applicants=applicants.map(x=>x.id===id?{...x,status:'Approved'}:x);persist();updB();document.getElementById('mc-t').textContent='Approve -- Add Client';document.getElementById('mc-id').value='';document.getElementById('mc-fn').value=a.fn;document.getElementById('mc-ln').value=a.ln;document.getElementById('mc-ad').value=a.addr;document.getElementById('mc-ci').value=a.city||'';document.getElementById('mc-st').value=(a.state||'')+(a.zip?' '+a.zip:'');document.getElementById('mc-ph').value=a.phone;document.getElementById('mc-em').value=a.email||'';document.getElementById('mc-un').value=a.units||'Washer + Dryer';document.getElementById('mc-pm').value=a.method||'';document.getElementById('mc-sd').value=new Date().toISOString().slice(0,10);document.getElementById('mc-no').value=a.notes||'';document.getElementById('mc-ss').value='Active';document.getElementById('m-cl').classList.add('on');}
+function dApp(id){if(!confirm('Remove?'))return;applicants=applicants.filter(a=>a.id!==id);persist();rAp2();updB();toast('Removed','err');}
+function saveCl(){const fn=document.getElementById('mc-fn').value.trim(),ln=document.getElementById('mc-ln').value.trim(),ph=document.getElementById('mc-ph').value.trim(),ad=document.getElementById('mc-ad').value.trim(),rt=document.getElementById('mc-rt').value.trim(),sd=document.getElementById('mc-sd').value;if(!fn||!ln||!ph||!ad||!rt||!sd){toast('Fill required fields','err');return;}const eid=document.getElementById('mc-id').value;const obj={id:eid||uid(),fn,ln,addr:ad,city:document.getElementById('mc-ci').value.trim(),state:document.getElementById('mc-st').value.trim(),phone:ph,email:document.getElementById('mc-em').value.trim(),alt:document.getElementById('mc-ec').value.trim(),dl:document.getElementById('mc-dl').value.trim(),units:document.getElementById('mc-un').value,rate:rt,deposit:document.getElementById('mc-dp').value.trim(),start:sd,term:document.getElementById('mc-tm').value,due:document.getElementById('mc-dd').value.trim(),method:document.getElementById('mc-pm').value,status:document.getElementById('mc-ss').value,notes:document.getElementById('mc-no').value.trim()};if(eid)clients=clients.map(c=>c.id===eid?obj:c);else clients.push(obj);persist();cM('m-cl');clrCl();rCl();rOv();rCt();toast(eid?'Client updated':'Client added');}
+function clrCl(){['mc-fn','mc-ln','mc-ad','mc-ci','mc-st','mc-ph','mc-em','mc-ec','mc-dl','mc-rt','mc-dp','mc-sd','mc-dd','mc-no'].forEach(i=>document.getElementById(i).value='');document.getElementById('mc-id').value='';document.getElementById('mc-un').value='Washer + Dryer';document.getElementById('mc-tm').value='Month-to-Month';document.getElementById('mc-pm').value='';document.getElementById('mc-ss').value='Active';document.getElementById('mc-t').textContent='Add Client';}
+function eCl(id){const c=clients.find(x=>x.id===id);if(!c)return;document.getElementById('mc-t').textContent='Edit Client';document.getElementById('mc-id').value=c.id;document.getElementById('mc-fn').value=c.fn;document.getElementById('mc-ln').value=c.ln;document.getElementById('mc-ad').value=c.addr;document.getElementById('mc-ci').value=c.city||'';document.getElementById('mc-st').value=c.state||'';document.getElementById('mc-ph').value=c.phone;document.getElementById('mc-em').value=c.email||'';document.getElementById('mc-ec').value=c.alt||'';document.getElementById('mc-dl').value=c.dl||'';document.getElementById('mc-un').value=c.units||'Washer + Dryer';document.getElementById('mc-rt').value=c.rate;document.getElementById('mc-dp').value=c.deposit||'';document.getElementById('mc-sd').value=c.start;document.getElementById('mc-tm').value=c.term||'Month-to-Month';document.getElementById('mc-dd').value=c.due||'';document.getElementById('mc-pm').value=c.method||'';document.getElementById('mc-ss').value=c.status||'Active';document.getElementById('mc-no').value=c.notes||'';document.getElementById('m-cl').classList.add('on');}
+function dCl(id){if(!confirm('Delete client and payments?'))return;clients=clients.filter(c=>c.id!==id);payments=payments.filter(p=>p.cid!==id);persist();rCl();rOv();toast('Deleted','err');}
+function vCl(id){const c=clients.find(x=>x.id===id);if(!c)return;const pays=payments.filter(p=>p.cid===id),tp=pays.filter(p=>p.status==='Paid').reduce((s,p)=>s+parseFloat((p.amount||'0').replace(/[^0-9.]/g,'')),0);document.getElementById('vc-n').textContent=c.fn+' '+c.ln;document.getElementById('vc-e').onclick=()=>{cM('m-vc');eCl(id);};document.getElementById('vc-b').innerHTML=`<div class="dr"><span class="dl">Phone</span><span class="dv">${c.phone}</span></div>${c.email?`<div class="dr"><span class="dl">Email</span><span class="dv">${c.email}</span></div>`:''}<div class="dr"><span class="dl">Address</span><span class="dv">${c.addr}${c.city?', '+c.city:''}${c.state?' '+c.state:''}</span></div>${c.alt?`<div class="dr"><span class="dl">Alt Contact</span><span class="dv">${c.alt}</span></div>`:''}<div style="height:1px;background:rgba(255,255,255,.06);margin:10px 0"></div><div class="dr"><span class="dl">Units</span><span class="dv">${c.units}</span></div><div class="dr"><span class="dl">Rate</span><span class="dv" style="font-weight:700;color:var(--white)">${c.rate}/mo</span></div>${c.deposit?`<div class="dr"><span class="dl">Deposit</span><span class="dv">${c.deposit}</span></div>`:''}<div class="dr"><span class="dl">Start</span><span class="dv">${fd(c.start)}</span></div><div class="dr"><span class="dl">Term</span><span class="dv">${c.term||'Month-to-Month'}</span></div>${c.due?`<div class="dr"><span class="dl">Due</span><span class="dv">${c.due}</span></div>`:''}${c.method?`<div class="dr"><span class="dl">Method</span><span class="dv">${c.method}</span></div>`:''}<div class="dr"><span class="dl">Status</span><span class="dv">${sb(c.status)}</span></div><div style="height:1px;background:rgba(255,255,255,.06);margin:10px 0"></div><div class="dr"><span class="dl">Total Paid</span><span class="dv" style="font-weight:700;color:var(--green)">$${tp.toFixed(2)}</span></div><div class="dr"><span class="dl">Payments</span><span class="dv">${pays.length} recorded</span></div>${c.notes?`<div class="dr"><span class="dl">Notes</span><span class="dv">${c.notes}</span></div>`:''}`;document.getElementById('m-vc').classList.add('on');}
+function qPay(cid){oM('m-pay');setTimeout(()=>{document.getElementById('mp-cl').value=cid;const c=clients.find(x=>x.id===cid);if(c){document.getElementById('mp-am').value=c.rate;document.getElementById('mp-mt').value=c.method||'';}},50);}
+function rCl(){const s=(document.getElementById('cl-s')||{value:''}).value.toLowerCase(),f=(document.getElementById('cl-f')||{value:''}).value;const fl=clients.filter(c=>(c.fn+' '+c.ln+' '+c.phone+' '+c.addr).toLowerCase().includes(s)&&(!f||c.status===f));document.getElementById('cl-tb').innerHTML=fl.length?fl.map(c=>`<tr><td class="tdn">${c.fn} ${c.ln}</td><td style="color:var(--cyan)">${c.phone}</td><td class="tds">${c.addr}${c.city?', '+c.city:''}</td><td>${c.units}</td><td style="font-weight:700;color:var(--white)">${c.rate}</td><td>${mb(c.method)}</td><td>${sb(c.status)}</td><td style="white-space:nowrap"><button class="btgh" onclick="vCl('${c.id}')">&#x1F441;</button><button class="btgh" onclick="eCl('${c.id}')">&#x270F;&#xFE0F;</button><button class="btgh" onclick="qPay('${c.id}')">&#x1F4B0;</button><button class="btgh" onclick="dCl('${c.id}')">&#x1F5D1;</button></td></tr>`).join(''):'<tr><td colspan="8"><div class="empty"><div class="ei">&#x1F465;</div><p>'+(clients.length?'No matches.':'No clients yet.')+'</p></div></td></tr>';}
+function rCt(){document.getElementById('ct-tb').innerHTML=clients.length?clients.map(c=>`<tr><td><div class="tdn">${c.fn} ${c.ln}</div><div class="tds">${c.phone}</div></td><td>${fd(c.start)}</td><td>${c.term||'Month-to-Month'}</td><td>${c.units}</td><td style="font-weight:700;color:var(--white)">${c.rate}</td><td>${c.due||'--'}</td><td>${mb(c.method)}</td><td>${sb(c.status)}</td><td><button class="btn bts sm" onclick="eCl('${c.id}')">Edit</button></td></tr>`).join(''):'<tr><td colspan="9"><div class="empty"><div class="ei">&#x1F4C4;</div><p>No contracts yet.</p></div></td></tr>';}
+function savePy(){const cid=document.getElementById('mp-cl').value,amt=document.getElementById('mp-am').value.trim(),date=document.getElementById('mp-dt').value,method=document.getElementById('mp-mt').value;if(!cid||!amt||!date||!method){toast('Fill required fields','err');return;}const eid=document.getElementById('mp-id').value;const obj={id:eid||uid(),cid,amount:amt,date,method,month:document.getElementById('mp-mo').value.trim(),status:document.getElementById('mp-st').value,notes:document.getElementById('mp-no').value.trim()};if(eid)payments=payments.map(p=>p.id===eid?obj:p);else payments.push(obj);persist();cM('m-pay');['mp-am','mp-mo','mp-no'].forEach(i=>document.getElementById(i).value='');document.getElementById('mp-id').value='';document.getElementById('mp-st').value='Paid';document.getElementById('mp-mt').value='';rPy();rOv();updB();toast('Payment saved');}
+function dPy(id){if(!confirm('Delete?'))return;payments=payments.filter(p=>p.id!==id);persist();rPy();rOv();toast('Deleted','err');}
+function rPy(){const s=(document.getElementById('py-s')||{value:''}).value.toLowerCase(),sf=(document.getElementById('py-sf')||{value:''}).value,mf=(document.getElementById('py-mf')||{value:''}).value;const fl=[...payments].sort((a,b)=>b.date.localeCompare(a.date)).filter(p=>{const c=clients.find(x=>x.id===p.cid),n=c?(c.fn+' '+c.ln).toLowerCase():'';return(!s||n.includes(s))&&(!sf||p.status===sf)&&(!mf||p.method===mf);});document.getElementById('py-tb').innerHTML=fl.length?fl.map(p=>{const c=clients.find(x=>x.id===p.cid);return`<tr><td>${fd(p.date)}</td><td class="tdn">${c?c.fn+' '+c.ln:'Unknown'}</td><td style="font-weight:700;color:var(--green)">${p.amount}</td><td>${mb(p.method)}</td><td class="tds">${p.month||'--'}</td><td>${sb(p.status)}</td><td class="tds">${p.notes||'--'}</td><td><button class="btgh" onclick="dPy('${p.id}')">&#x1F5D1;</button></td></tr>`;}).join(''):'<tr><td colspan="8"><div class="empty"><div class="ei">&#x1F4B0;</div><p>'+(payments.length?'No matches.':'No payments yet.')+'</p></div></td></tr>';}
+function tAcf(){document.getElementById('a-cf').style.display=document.getElementById('ma-st').value==='Rented'?'flex':'none';}
+function saveAp(){const make=document.getElementById('ma-mk').value.trim(),model=document.getElementById('ma-mo').value.trim();if(!make||!model){toast('Fill required fields','err');return;}const eid=document.getElementById('ma-id').value;const obj={id:eid||uid(),type:document.getElementById('ma-ty').value,make,model,serial:document.getElementById('ma-se').value.trim(),condition:document.getElementById('ma-co').value,color:document.getElementById('ma-cl').value.trim(),status:document.getElementById('ma-st').value,cid:document.getElementById('ma-ci').value||null,location:document.getElementById('ma-lo').value.trim(),notes:document.getElementById('ma-no').value.trim()};if(eid)appliances=appliances.map(a=>a.id===eid?obj:a);else appliances.push(obj);persist();cM('m-app');clrAp();rAp();rOv();toast(eid?'Updated':'Appliance added');}
+function clrAp(){['ma-mk','ma-mo','ma-se','ma-cl','ma-lo','ma-no'].forEach(i=>document.getElementById(i).value='');document.getElementById('ma-id').value='';document.getElementById('ma-ty').value='Washer';document.getElementById('ma-co').value='Good';document.getElementById('ma-st').value='Available';document.getElementById('ma-ci').value='';document.getElementById('a-cf').style.display='none';document.getElementById('ma-t').textContent='Add Appliance';}
+function eAp(id){const a=appliances.find(x=>x.id===id);if(!a)return;document.getElementById('ma-id').value=a.id;document.getElementById('ma-t').textContent='Edit Appliance';document.getElementById('ma-ty').value=a.type;document.getElementById('ma-mk').value=a.make;document.getElementById('ma-mo').value=a.model;document.getElementById('ma-se').value=a.serial||'';document.getElementById('ma-co').value=a.condition||'Good';document.getElementById('ma-cl').value=a.color||'';document.getElementById('ma-st').value=a.status;document.getElementById('ma-lo').value=a.location||'';document.getElementById('ma-no').value=a.notes||'';pCS('ma-ci');setTimeout(()=>{if(a.cid)document.getElementById('ma-ci').value=a.cid;tAcf();},50);document.getElementById('m-app').classList.add('on');}
+function dAp(id){if(!confirm('Remove?'))return;appliances=appliances.filter(a=>a.id!==id);persist();rAp();rOv();toast('Removed','err');}
+function rAp(){const sf=(document.getElementById('ap-sf')||{value:''}).value,tf=(document.getElementById('ap-tf')||{value:''}).value;const fl=appliances.filter(a=>(!sf||a.status===sf)&&(!tf||a.type===tf));document.getElementById('inv-g').innerHTML=fl.length?fl.map(a=>{const c=a.cid?clients.find(x=>x.id===a.cid):null;return`<div class="ac ${a.status.toLowerCase()}"><div class="aci">${a.type==='Washer'?'&#x1FAE7;':'&#x1F300;'}</div><div class="acm">${a.make} ${a.model}</div><div class="acs">S/N: ${a.serial||'N/A'}${a.color?' &middot; '+a.color:''} &middot; ${a.condition||'Good'}</div>${sb(a.status)}${c?`<div class="acl">&#x1F464; ${c.fn} ${c.ln}</div>`:''}${a.location?`<div class="acl">&#x1F4CD; ${a.location}</div>`:''}<div class="acact"><button class="btn bts sm" onclick="eAp('${a.id}')">&#x270F;&#xFE0F; Edit</button><button class="btn btr" onclick="dAp('${a.id}')">&#x1F5D1;</button></div></div>`;}).join(''):'<div class="empty" style="grid-column:1/-1"><div class="ei">&#x1FAE7;</div><p>'+(appliances.length?'No matches.':'Add your inventory.')+'</p></div>';}
+updB();
+</script>
+</body>
+</html>
